@@ -1,45 +1,36 @@
 <?php
 
-use App\Models\Employee;
-use App\Models\Job;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\Employee;
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\JobController;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SessionController;
 use App\Http\Controllers\RegisterController;
+use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'home');
-Route::view('/about', 'about');
-Route::view('/project', 'project');
-Route::view('/product', 'product');
+// ====================== PUBLIC ROUTES ======================
+Route::get('/login', [SessionController::class, 'create'])->name('login');
+Route::post('/login', [SessionController::class, 'store']);
 
-Route::resource('jobs', JobController::class);
-Route::get('/login', [SessionController::class, 'create']);
-Route::get('/register', [RegisterController::class, 'create']);
-// Route::resource('jobs', JobController::class,[
-//     'except' => ['index', 'show']
-//     'only' => ['index', 'show']
-// ]);
+Route::get('/register', [RegisterController::class, 'create'])->name('register');
+Route::post('/register', [RegisterController::class, 'store']);
 
+// ====================== PROTECTED ROUTES ======================
+Route::middleware('auth')->group(function () {
 
-// Route::controller(JobController::class)->group(function(){
-//     Route::get('/jobs', 'index');
-//     Route::get('/jobs/create', 'create');
-//     Route::get('/jobs/{job}', 'show');
-//     Route::post('/jobs', 'store');
-//     Route::get('/jobs/{job}/edit', 'edit');
-//     Route::patch('/jobs/{job}', 'update');
-//     Route::delete('/jobs/{job}', 'destroy');
-// });
+    Route::get('/', function () {
+        return redirect('/products');           // After login → go to Products
+    });
 
-// Route::get('/jobs', [JobController::class, 'index']);
-// Route::get('/jobs/create', [JobController::class, 'create']);
-// Route::get('/jobs/{job}', [JobController::class, 'show']);
-// Route::post('/jobs', [JobController::class, 'store']);
-// Route::get('/jobs/{job}/edit', [JobController::class, 'edit']);
-// Route::patch('/jobs/{job}', [JobController::class, 'update']);
-// Route::delete('/jobs/{job}', [JobController::class, 'destroy']);
+    Route::resource('jobs', JobController::class);
+    Route::resource('categories', CategoryController::class);
+    Route::resource('products', ProductController::class);
 
+    // Optional: Add more pages here
+    Route::view('/about', 'about')->name('about');
+    Route::view('/project', 'project')->name('project');
 
+    
 Route::get('/page1', function(){
     return view('page1');
 });
@@ -72,5 +63,6 @@ Route::get('/employees/{id}', function($id) {
 
 
 
-
-
+    // Logout
+    Route::post('/logout', [SessionController::class, 'destroy'])->name('logout');
+});

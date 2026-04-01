@@ -35,8 +35,8 @@
                             </div>
                         </div>
                     </div>
-                    <div class="hidden md:block">
-                        <div class="ml-4 flex items-center md:ml-6">
+                    <div class="hidden md:block items-center gap-3">
+                        <!-- <div class="ml-4 flex items-center md:ml-6">
                             <button type="button"
                                 class="relative rounded-full p-1 text-gray-400 hover:text-white focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500">
                                 <span class="absolute -inset-1.5"></span>
@@ -49,7 +49,7 @@
                                 </svg>
                             </button>
 
-                            <!-- Profile dropdown -->
+                           Profile dropdown 
                             <el-dropdown class="relative ml-3">
                                 <button
                                     class="relative flex max-w-xs items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
@@ -71,7 +71,32 @@
                                         out</a>
                                 </el-menu>
                             </el-dropdown>
-                        </div>
+                        </div> -->
+                        @guest
+                        <a href="{{ route('login') }}"
+                            class="nav-link {{ request()->is('login') ? 'bg-white text-green-800 font-semibold' : '' }}">
+                            Login
+                        </a>
+
+                        <a href="{{ route('register') }}"
+                            class="rounded-md bg-indigo-600 px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 transition">
+                            Register
+                        </a>
+                        @endguest
+
+                        @auth
+                        <span class="text-white text-sm font-medium">
+                            Hi, {{ auth()->user()->name }}
+                        </span>
+
+                        <form method="POST" action="{{ route('logout') }}" class="inline">
+                            @csrf
+                            <button type="submit"
+                                class="rounded-md bg-red-600 px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-500 transition">
+                                Logout
+                            </button>
+                        </form>
+                        @endauth
                     </div>
                     <div class="-mr-2 flex md:hidden">
                         <!-- Mobile menu button -->

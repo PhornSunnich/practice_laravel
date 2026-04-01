@@ -15,7 +15,7 @@
                             </x-form-label>
                             <div class="mt-2">
                                 <x-form-input id="position" name="position" placeholder="Khmer Teacher"
-                                    value="{{old('position')}}" required></x-form-input>
+                                  value="{{old('position')}}" required></x-form-input>
                                 <x-form-error name="position"></x-form-error>
                             </div>
                         </x-form-field>
